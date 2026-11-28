@@ -71,6 +71,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
     <button type="button" data-f="post">Posts</button>
     <button type="button" data-f="story">Stories</button>
     <button type="button" data-f="email">Emails</button>
+    <button type="button" data-f="reel">Reels de prueba</button>
   </div>
   <main id="list" class="wrap" style="padding:0;max-width:none"></main>
 </div>
@@ -78,6 +79,54 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 
 <script>
 const HASH = '#akerra #euskalherria #nortasuna #guretxokoak';
+const REELS = [
+ {p:'alta', t:'POV · Olentzero', files:['pov_olentzero.mp4'], x:`Olentzerok zer ekarriko dizu aurten? 🎁
+Euskal Herriko 5 txoko, sudaderan.
+2 sudadera 45 € · Eskatu abenduaren 15a baino lehen
+akerra.eus
+#olentzero #akerra #euskalherria #guretxokoak`},
+ {p:'alta', t:'Istorioak · Gaztelugatxe', files:['istorioak_gaztelugatxe.mp4'], x:`Gaztelugatxeri buruz, zenbat dakizu? 👀
+Gure txokoak, orain sudaderan.
+Olentzerorako opari ezin hobea 🎁 2 sudadera 45 €
+akerra.eus
+#akerra #euskalherria #gaztelugatxe #olentzero`},
+ {p:'alta', t:'Istorioak · Eguzkilorea (ETXEA ZAINTZEN)', files:['istorioak_eguzkilorea_etxea_zaintzen.mp4'], x:`Zergatik dago eguzkilore bat zure amonaren atean? 🌼
+ETXEA ZAINTZEN, egunsentia heldu arte.
+Olentzerorako opari ezin hobea 🎁 · akerra.eus
+#akerra #eguzkilorea #euskalherria #olentzero`},
+ {p:'alta', t:'Betirako argia · aitona-amonak', files:['betirako_argia_aitona_amonak.mp4'], x:`Gure aitona-amonak dira gure betirako argia 🕯️
+Aipatu zurea 👇
+Kamiseta 15 € · 3 kamiseta 39 € · akerra.eus
+#akerra #betirakoargia #aitona #amona #olentzero`},
+ {p:'alta', t:'Gure Selekzioa · regalo futbolero', files:['gure_selekzioa_oparia.mp4'], x:`Futbolzale bati oparitzeko? ⚽
+Gure Selekzioa kamiseta 25 € (azken aleak)
+Sudaderarekin 45 € · akerra.eus
+#akerra #gureselekzioa #euskalherria #olentzero`},
+ {p:'media', t:'Haiek vs Gu', files:['pov_haiek_vs_gu.mp4'], x:`Eta zuk, nola esaten duzu? 👇
+GURE TXOKOAK · akerra.eus
+#euskara #euskalherria #akerra #bilbo #donostia`},
+ {p:'media', t:'Asmatu txokoa · Gaztelugatxe', files:['asmatu_gaztelugatxe.mp4'], x:`Asmatu txokoa 🧩 Non dago? Idatzi iruzkinetan 👇
+#akerra #euskalherria #asmatu`},
+ {p:'media', t:'Istorioak · Flysch', files:['istorioak_flysch.mp4'], x:`Zumaiako harkaitzetan, 60 milioi urteko historia 👀
+Gure txokoak, orain sudaderan. Olentzerorako opari ezin hobea 🎁
+akerra.eus
+#akerra #zumaia #flysch #euskalherria`},
+ {p:'media', t:'Istorioak · Haizearen Orrazia', files:['istorioak_haizea.mp4'], x:`Chillida, 1977. Itsasoak arnasa hartzen du 🌊
+Gure txokoak, orain sudaderan. Olentzerorako opari ezin hobea 🎁
+akerra.eus
+#akerra #donostia #chillida #euskalherria`},
+ {p:'media', t:'POV · «Gastelugache»', files:['formato3_pov_gastelugache.mp4'], x:`Ikas dezala 😤 GAZ-TE-LU-GA-TXE
+Gaztelugatxe sudadera · akerra.eus
+#akerra #euskara #gaztelugatxe`},
+ {p:'baja', t:'Istorioak · Omako Basoa', files:['istorioak_oma.mp4'], x:`Mugitzen bazara, desagertu egiten dira 👀 Omako basoa.
+Gure txokoak, orain sudaderan. Olentzerorako opari ezin hobea 🎁 · akerra.eus
+#akerra #urdaibai #ibarrola #euskalherria`},
+ {p:'baja', t:'Istorioak · Ujué', files:['istorioak_ujue.mp4'], x:`Errege baten bihotza herri txiki honetan 👑 Ujué.
+Gure txokoak, orain sudaderan. Olentzerorako opari ezin hobea 🎁 · akerra.eus
+#akerra #ujue #nafarroa #euskalherria`},
+ {p:'baja', t:'Asmatu txokoa · Oma, Ujué, Haizea, Flysch', files:['asmatu_oma.mp4','asmatu_ujue.mp4','asmatu_haizea.mp4','asmatu_flysch.mp4'], x:`Asmatu txokoa 🧩 Non dago? Idatzi iruzkinetan 👇
+#akerra #euskalherria #asmatu`},
+];
 const DAYS = [
  {d:'2026-11-28', items:[
   {k:'story', t:'Story · Azken aleak (fútbol 25 €)', at:'20:00', files:['1128_story_azken_aleak.jpg'], note:'Pon el sticker de enlace a akerra.eus encima de la flecha.'}
@@ -283,10 +332,10 @@ function say(msg){toast.textContent=msg;toast.hidden=false;clearTimeout(tt);tt=s
 let dl = null;
 window.claude?.use?.('downloads')?.then(x=>{dl=x;}).catch(()=>{});
 
-async function saveFile(name, btn){
+async function saveFile(name, btn, dir){
   try{
     btn.disabled=true; const old=btn.textContent; btn.textContent='…';
-    const r = await fetch('media/'+name); const blob = await r.blob();
+    const r = await fetch((dir||'media/')+name); const blob = await r.blob();
     btn.textContent=old; btn.disabled=false;
     if(!dl){ say('Descarga no disponible aquí: mantén pulsada la imagen para guardarla'); return; }
     await dl.save({filename:name, data:blob});
@@ -314,8 +363,39 @@ function copyText(text, btn){
 function el(tag, cls, text){const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
 
 const today = new Date(); const tkey = today.toISOString().slice(0,10);
+function renderReels(){
+  const card = el('section','day');
+  const head = el('div','dhead');
+  head.append(el('div','date','Reels de prueba'), el('div','dow','sin fecha · por prioridad'));
+  card.append(head);
+  card.append(el('p','note','Publícalos como «reel de prueba» en Instagram (solo lo ve gente que no te sigue). A las 48 h mira vistas de más de 3 s, compartidos y guardados: el que duplique la media, compártelo en tu perfil.'));
+  REELS.forEach((it,n)=>{
+    const box = el('div','item');
+    const ti = el('div','ititle');
+    const tag = el('span','tag'+(it.p==='alta'?' email':''), (n+1)+' · '+it.p);
+    ti.append(tag, el('h3',null,it.t));
+    box.append(ti);
+    const strip = el('div','strip');
+    for(const f of it.files){
+      const th = el('div','thumb story');
+      const v=document.createElement('video'); v.src='reels/'+f; v.controls=true; v.playsInline=true; v.preload='metadata';
+      const b = el('button','dl','Descargar'); b.type='button'; b.addEventListener('click',()=>saveFile(f,b,'reels/'));
+      th.append(v,b); strip.append(th);
+    }
+    box.append(strip);
+    const cp = el('div','copy');
+    const lbl = el('div','lbl'); lbl.append(el('span',null,'Texto IG / TikTok'));
+    const b = el('button','cp','Copiar'); b.type='button'; b.addEventListener('click',()=>copyText(it.x,b));
+    lbl.append(b); cp.append(lbl, el('pre',null,it.x)); box.append(cp);
+    card.append(box);
+  });
+  list.append(card);
+}
+
 function render(filter){
   list.replaceChildren();
+  if(filter==='all'||filter==='reel') renderReels();
+  if(filter==='reel') return;
   for(const day of DAYS){
     const items = day.items.filter(i=>filter==='all'||i.k===filter);
     if(!items.length) continue;
