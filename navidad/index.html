@@ -71,7 +71,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
     <button type="button" data-f="post">Posts</button>
     <button type="button" data-f="story">Stories</button>
     <button type="button" data-f="email">Emails</button>
-    <button type="button" data-f="reel">Reels de prueba</button>
+    <button type="button" data-f="reel">Reels y posts</button>
   </div>
   <main id="list" class="wrap" style="padding:0;max-width:none"></main>
 </div>
@@ -92,6 +92,26 @@ Deskontua saskian, koderik gabe · akerra.eus
 Gero berandu izango da.
 akerra.eus
 #olentzero #akerra #euskalherria`},
+ {p:'alta', t:'Post carrusel · Opari gida (8 fotos)', files:['posts/gabon_gida_1.jpg','posts/gabon_gida_2.jpg','posts/gabon_gida_3.jpg','posts/gabon_gida_4.jpg','posts/gabon_gida_5.jpg','posts/gabon_gida_6.jpg','posts/gabon_gida_7.jpg','posts/gabon_gida_8.jpg'], x:`OPARI GIDA 🎁 Olentzerorako
+Aitari → Gaztelugatxe
+Amari → Betirako Argia
+Lagunari → Flysch
+Arrebari → Omako Basoa
+Aitona-amonei → Etxea zaintzen
+Futbolzaleari → Gure Selekzioa
+
+Kamisetak 15 € · 3 kamiseta 39 € · 2 sudadera 45 €
+📦 Eskatu abenduaren 15a baino lehen · akerra.eus
+Norentzat hartuko zenuke? 👇
+#olentzero #opariak #akerra #euskalherria`},
+ {p:'alta', t:'Post · Kamisetak 15 €', files:['posts/gabon_kamisetak.jpg'], x:`Kamisetak 15 € · 3 kamiseta 39 € 🎁
+Gaztelugatxe · Betirako Argia · Flysch · Omako Basoa
+Olentzerorako: eskatu 15a baino lehen · akerra.eus
+#akerra #olentzero #euskalherria`},
+ {p:'alta', t:'Post · Etxea zaintzen', files:['posts/gabon_etxea_zaintzen.jpg'], x:`Etxea zaintzen, egunsentia heldu arte 🌼
+Olentzerorako opari bat · 25 €
+akerra.eus
+#akerra #eguzkilorea #olentzero #euskalherria`},
  {p:'alta', t:'POV · Olentzero', files:['pov_olentzero.mp4'], x:`Olentzerok zer ekarriko dizu aurten? 🎁
 Euskal Herriko 5 txoko, sudaderan.
 2 sudadera 45 € · Eskatu abenduaren 15a baino lehen
@@ -378,7 +398,7 @@ const today = new Date(); const tkey = today.toISOString().slice(0,10);
 function renderReels(){
   const card = el('section','day');
   const head = el('div','dhead');
-  head.append(el('div','date','Reels de prueba'), el('div','dow','sin fecha · por prioridad'));
+  head.append(el('div','date','Reels y posts'), el('div','dow','sin fecha · por prioridad'));
   card.append(head);
   card.append(el('p','note','Publícalos como «reel de prueba» en Instagram (solo lo ve gente que no te sigue). A las 48 h mira vistas de más de 3 s, compartidos y guardados: el que duplique la media, compártelo en tu perfil.'));
   REELS.forEach((it,n)=>{
@@ -389,9 +409,13 @@ function renderReels(){
     box.append(ti);
     const strip = el('div','strip');
     for(const f of it.files){
-      const th = el('div','thumb story');
-      const v=document.createElement('video'); v.src='reels/'+f; v.controls=true; v.playsInline=true; v.preload='metadata';
-      const b = el('button','dl','Descargar'); b.type='button'; b.addEventListener('click',()=>saveFile(f,b,'reels/'));
+      const isImg = f.endsWith('.jpg');
+      const th = el('div','thumb '+(isImg?'post':'story'));
+      let v;
+      if(isImg){ v=document.createElement('img'); v.src=f; v.alt=f; v.loading='lazy'; }
+      else { v=document.createElement('video'); v.src='reels/'+f; v.controls=true; v.playsInline=true; v.preload='metadata'; }
+      const fname = f.split('/').pop(); const dir = isImg ? 'posts/' : 'reels/';
+      const b = el('button','dl','Descargar'); b.type='button'; b.addEventListener('click',()=>saveFile(fname,b,dir));
       th.append(v,b); strip.append(th);
     }
     box.append(strip);
