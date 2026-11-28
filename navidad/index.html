@@ -1,0 +1,367 @@
+<title>AKERRA Gabonak</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Germania+One&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column timeline, each date is a card with media strip + copy blocks. Dark single-theme (brand look). */
+:root{
+  --bg:#2b2a28; --panel:#353431; --line:#4a4844; --fg:#f0eee8; --muted:#b9b5ad; --red:#e8343a; --ink:#1d1c1a;
+  --display:"Pirata One","UnifrakturMaguntia",Georgia,serif;
+  --label:"Germania One",Georgia,serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+header{display:grid;gap:6px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,72px);line-height:1;margin:0;letter-spacing:.5px}
+.kick{font-family:var(--label);color:var(--red);font-size:18px;letter-spacing:1.5px;text-transform:uppercase}
+.lead{color:var(--muted);max-width:60ch;margin:4px 0 0}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-family:var(--label);font-size:15px;letter-spacing:.5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--fg)}
+.chip b{color:var(--red);font-weight:400}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{font:inherit;font-family:var(--label);font-size:15px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+.day.today{border-color:var(--red)}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.date{font-family:var(--display);font-size:34px;line-height:1}
+.dow{font-family:var(--label);color:var(--muted);font-size:16px;letter-spacing:1px;text-transform:uppercase}
+.when{margin-left:auto;font-family:var(--label);font-size:16px;color:var(--red)}
+.item{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.item:first-of-type{border-top:0;padding-top:0}
+.ititle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-family:var(--label);font-size:13px;letter-spacing:1px;text-transform:uppercase;background:var(--ink);color:var(--muted);border-radius:6px;padding:2px 8px}
+.tag.email{color:var(--red)}
+.ititle h3{margin:0;font-size:16px;font-weight:600}
+.strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.thumb{flex:0 0 auto;width:132px;display:grid;gap:6px;scroll-snap-align:start}
+.thumb img,.thumb video{width:132px;border-radius:8px;display:block;background:var(--ink)}
+.thumb.story img,.thumb.story video{aspect-ratio:9/16;object-fit:cover}
+.thumb.post img{aspect-ratio:4/5;object-fit:cover}
+button.dl,button.cp{font:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:6px 10px;cursor:pointer;border:1px solid var(--line);background:var(--ink);color:var(--fg)}
+button.dl:hover,button.cp:hover{border-color:var(--fg)}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.copy{display:grid;gap:6px;min-width:0}
+.copy .lbl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:var(--label);font-size:14px;color:var(--muted);letter-spacing:.5px}
+.copy pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--body);font-size:14px;background:var(--ink);border-radius:8px;padding:12px;color:var(--fg);max-height:340px;overflow:auto}
+.note{color:var(--muted);font-size:14px;margin:0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--ink);font-weight:600;border-radius:999px;padding:8px 16px;font-size:14px}
+.allbtn{justify-self:start}
+@media (prefers-reduced-motion:no-preference){.day{transition:border-color .2s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="kick">AKERRA · Gabonetako kanpaina</div>
+    <h1>Olentzero + Errege Magoak</h1>
+    <p class="lead">Todo el contenido de la campaña, día a día. Toca una imagen o vídeo para descargarlo y usa «Copiar» para pegar el texto en Instagram, TikTok o Shopify Email.</p>
+    <div class="rules">
+      <span class="chip">2 sudadera <b>45 €</b></span>
+      <span class="chip">Sudadera + kamiseta <b>35 €</b></span>
+      <span class="chip">3 kamiseta <b>39 €</b></span>
+      <span class="chip">Futbol + sudadera <b>45 €</b></span>
+      <span class="chip">Olentzero: pedir antes del <b>15/12</b></span>
+      <span class="chip">Reyes: antes del <b>2/1</b></span>
+    </div>
+  </header>
+  <div class="filters" role="group" aria-label="Filtrar">
+    <button type="button" data-f="all" aria-pressed="true">Todo</button>
+    <button type="button" data-f="post">Posts</button>
+    <button type="button" data-f="story">Stories</button>
+    <button type="button" data-f="email">Emails</button>
+  </div>
+  <main id="list" class="wrap" style="padding:0;max-width:none"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const HASH = '#akerra #euskalherria #nortasuna #guretxokoak';
+const DAYS = [
+ {d:'2026-11-28', items:[
+  {k:'story', t:'Story · Azken aleak (fútbol 25 €)', at:'20:00', files:['1128_story_azken_aleak.jpg'], note:'Pon el sticker de enlace a akerra.eus encima de la flecha.'}
+ ]},
+ {d:'2026-11-30', items:[
+  {k:'story', t:'Story teaser · Bihar', at:'20:00', files:['1130_story_bihar.jpg']}
+ ]},
+ {d:'2026-12-01', items:[
+  {k:'post', t:'Carrusel · Olentzerorako opariak (6 fotos)', at:'20:00', files:['1201_carrusel_1.jpg','1201_carrusel_2.jpg','1201_carrusel_3.jpg','1201_carrusel_4.jpg','1201_carrusel_5.jpg','1201_carrusel_6.jpg'],
+   copy:[{l:'Texto IG / TikTok', x:`OLENTZERORAKO OPARIAK 🎁🐐
+Aurten, Euskal Herria oparitu.
+
+👕👕 2 sudadera → 45 €
+👕+👕 Sudadera + kamiseta → 35 €
+👕👕👕 3 kamiseta → 39 €
+⚽ Futbol kamiseta + sudadera → 45 € (azken aleak)
+
+📦 Olentzerorako iristeko: eskatu abenduaren 15a baino lehen.
+akerra.eus (esteka biografian)
+
+Norentzat izango da? Aipatu 👇
+
+${HASH} #olentzero`}]},
+  {k:'story', t:'Story · Opari gida', at:'20:05', files:['1201_story_opari_gida.jpg'], note:'Sticker de enlace a akerra.eus.'},
+  {k:'email', t:'Email 1 · Olentzerorako opariak', at:'20:00', copy:[
+   {l:'Asunto', x:'Olentzerorako opariak 🎁'},
+   {l:'Vista previa', x:'Packak eta azken aleak. Eskatu 15a baino lehen.'},
+   {l:'Cuerpo', x:`Aupa!
+
+Olentzero gertu dago, eta aurten Euskal Herria oparitu nahi baduzu, hemen dituzu gure packak:
+
+• 2 sudadera: 45 €
+• Sudadera + kamiseta: 35 €
+• 3 kamiseta: 39 €
+• Futbol kamiseta + sudadera: 45 € (azken aleak!)
+
+Deskontua saskian bertan aplikatzen da, ez duzu koderik behar.
+
+📦 Olentzerorako iristeko, eskatu abenduaren 15a baino lehen.
+
+[IKUSI OPARIAK →] akerra.eus
+
+Ondo pasa!
+AKERRA`}], note:'Imagen de cabecera: usa 1201_carrusel_1.jpg o el banner de la web.'}
+ ]},
+ {d:'2026-12-03', items:[
+  {k:'post', t:'Reel · Azken aleak (camiseta de fútbol)', at:'20:00', files:['1203_reel_azken_aleak.mp4'],
+   copy:[{l:'Texto IG / TikTok', x:`AZKEN ALEAK ⚽
+Gure Selekzioa kamiseta 25 €-tan (lehen 35 €).
+Sudaderarekin batera, 45 €.
+Ez dugu gehiago egingo.
+
+akerra.eus
+
+#akerra #euskalherria #gureselekzioa #euskalselekzioa`}]}
+ ]},
+ {d:'2026-12-05', items:[
+  {k:'post', t:'Post · Flysch', at:'13:00', files:['1205_post_flysch.jpg'],
+   copy:[{l:'Texto IG / TikTok', x:`FLYSCH 🌊
+Zumaiako harkaitzak, orain sudaderan.
+
+25 € · 2 sudadera 45 €
+📦 Olentzerorako: eskatu 15a baino lehen
+
+akerra.eus
+
+${HASH} #zumaia #flysch`}]}
+ ]},
+ {d:'2026-12-07', items:[
+  {k:'post', t:'Carrusel · Opari gida: norentzat? (6 fotos)', at:'20:00', files:['1207_carrusel_1.jpg','1207_carrusel_2.jpg','1207_carrusel_3.jpg','1207_carrusel_4.jpg','1207_carrusel_5.jpg','1207_carrusel_6.jpg'],
+   copy:[{l:'Texto IG / TikTok', x:`OPARI GIDA 🎁
+Aitarentzat → Gaztelugatxe
+Amarentzat → Uxue
+Lagun surfzalearentzat → Flysch
+Mendizalearentzat → Omako Basoa
+Donostiarrarentzat → Haizearen Orrazia
+
+2 sudadera 45 € · akerra.eus
+📦 Eskatu abenduaren 15a baino lehen
+
+Norentzat hartuko zenuke? 👇
+
+${HASH} #olentzero`}]}
+ ]},
+ {d:'2026-12-10', items:[
+  {k:'post', t:'Reel · Eskaerak prestatzen (lo grabas tú)', at:'20:00', note:'Graba 10-15 s con el móvil: tus manos doblando una sudadera, metiendo pegatinas y cerrando el paquete. Sin cara. Música oscura de la biblioteca.',
+   copy:[{l:'Texto IG / TikTok', x:`Zuen eskaerak prestatzen 📦🐐
+Pegatinak barne.
+Olentzerorako: eskatu abenduaren 15a baino lehen.
+
+akerra.eus
+
+${HASH}`}]}
+ ]},
+ {d:'2026-12-12', items:[
+  {k:'story', t:'Story · 3 egun', at:'20:00', files:['1212_story_3_egun.jpg'], note:'Sticker de enlace.'},
+  {k:'email', t:'Email 2 · 3 egun Olentzerorako', at:'20:00', copy:[
+   {l:'Asunto', x:'3 egun Olentzerorako bidaltzeko ⏳'},
+   {l:'Vista previa', x:'Abenduaren 15a da azken eguna.'},
+   {l:'Cuerpo', x:`Aupa!
+
+Abenduaren 15a da Olentzerorako bidalketak bermatzeko azken eguna.
+
+• 2 sudadera: 45 €
+• Sudadera + kamiseta: 35 €
+• 3 kamiseta: 39 €
+• Futbol kamiseta + sudadera: 45 € (azken aleak)
+
+[IKUSI OPARIAK →] akerra.eus
+
+AKERRA`}]}
+ ]},
+ {d:'2026-12-14', items:[
+  {k:'story', t:'Story · Bihar azken eguna', at:'20:00', files:['1214_story_bihar_azken_eguna.jpg'], note:'Antes, crea la tarjeta regalo en Shopify (25 €, 45 € y 50 €) o pídesela al socio.'}
+ ]},
+ {d:'2026-12-15', items:[
+  {k:'post', t:'Post · Azken eguna', at:'13:00', files:['1215_post_azken_eguna.jpg'],
+   copy:[{l:'Texto IG / TikTok', x:`AZKEN EGUNA 📦
+Olentzerorako iristeko, gaur gauerdira arte.
+
+2 sudadera 45 € · Sudadera + kamiseta 35 €
+akerra.eus
+
+${HASH} #olentzero`}]},
+  {k:'story', t:'Story · Gaur', at:'durante el día', files:['1215_story_gaur.jpg'], note:'Súbela por la mañana y vuelve a subirla a las 20:00.'},
+  {k:'email', t:'Email 3 · Azken eguna', at:'20:00', copy:[
+   {l:'Asunto', x:'AZKEN EGUNA Olentzerorako 🎁'},
+   {l:'Vista previa', x:'Gaur gauerdira arte.'},
+   {l:'Cuerpo', x:`Aupa!
+
+Gaur da Olentzerorako eskatzeko azken eguna (gauerdira arte).
+Packak saskian bertan aplikatzen dira.
+
+[ORAIN ESKATU →] akerra.eus
+
+Bihartik aurrera: opari txartela, unean bertan zure emailera.
+
+AKERRA`}]}
+ ]},
+ {d:'2026-12-16', items:[
+  {k:'post', t:'Post · Opari txartela', at:'20:00', files:['1216_post_opari_txartela.jpg'],
+   copy:[{l:'Texto IG / TikTok', x:`Berandu? Lasai 😉
+OPARI TXARTELA 🎁 Unean bertan, zure emailera.
+Eta Bizkaian, eskuz emango dizugu abenduaren 23ra arte (idatzi MD bidez).
+
+akerra.eus
+
+${HASH}`}]},
+  {k:'story', t:'Story · Opari txartela', at:'20:05', files:['1216_story_opari_txartela.jpg'], note:'Sticker de enlace.'}
+ ]},
+ {d:'2026-12-19', items:[
+  {k:'email', t:'Email 4 · Azken orduko opariak', at:'20:00', copy:[
+   {l:'Asunto', x:'Azken orduko opariak 🎁'},
+   {l:'Vista previa', x:'Opari txartela, unean bertan.'},
+   {l:'Cuerpo', x:`Aupa!
+
+Olentzero bihar-etzi dator eta oraindik oparirik ez? Opari txartela unean bertan iristen da zure emailera, eta nahi duenean aukeratuko du.
+
+Bizkaian bazaude, eskuz ere eman dezakegu abenduaren 23ra arte: erantzun email honi.
+
+[OPARI TXARTELA →] akerra.eus
+
+AKERRA`}]}
+ ]},
+ {d:'2026-12-21', items:[
+  {k:'story', t:'Stories 21, 22 y 23/12 · Eskuz Bizkaian + tarjeta', at:'20:00', files:['1221_story_eskuz.jpg','1216_story_opari_txartela.jpg'], note:'Un día una, otro día la otra. Pon un sticker de pregunta o «Envíame un mensaje» en la de entrega en mano.'}
+ ]},
+ {d:'2026-12-26', items:[
+  {k:'post', t:'Post · Errege Magoentzat', at:'20:00', files:['1226_post_errege_magoak.jpg'],
+   copy:[{l:'Texto IG / TikTok', x:`Olentzerok ez du dena ekarri? Errege Magoek bai 👑
+
+Packak urtarrilaren 10era arte:
+2 sudadera 45 € · Sudadera + kamiseta 35 € · 3 kamiseta 39 €
+📦 Erregeetarako: eskatu urtarrilaren 2a baino lehen.
+
+akerra.eus
+
+${HASH} #erregemagoak`}]},
+  {k:'story', t:'Story · Errege Magoentzat', at:'20:05', files:['1226_story_errege.jpg'], note:'Sticker de enlace.'}
+ ]},
+ {d:'2027-01-02', items:[
+  {k:'email', t:'Email 5 · Erregeetarako azken eguna', at:'13:00', copy:[
+   {l:'Asunto', x:'Erregeetarako azken eguna 👑'},
+   {l:'Vista previa', x:'Gaur eskatu, Erregeetarako iristeko.'},
+   {l:'Cuerpo', x:`Aupa!
+
+Gaur da Erregeetarako eskatzeko azken eguna. Packak urtarrilaren 10era arte daude.
+
+[IKUSI →] akerra.eus
+
+Urte berri on!
+AKERRA`}]}
+ ]}
+];
+
+const DOW = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const list = document.getElementById('list');
+const toast = document.getElementById('toast');
+let tt;
+function say(msg){toast.textContent=msg;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,2200);}
+
+let dl = null;
+window.claude?.use?.('downloads')?.then(x=>{dl=x;}).catch(()=>{});
+
+async function saveFile(name, btn){
+  try{
+    btn.disabled=true; const old=btn.textContent; btn.textContent='…';
+    const r = await fetch('media/'+name); const blob = await r.blob();
+    btn.textContent=old; btn.disabled=false;
+    if(!dl){ say('Descarga no disponible aquí: mantén pulsada la imagen para guardarla'); return; }
+    await dl.save({filename:name, data:blob});
+    say('Guardado: '+name);
+  }catch(e){
+    btn.disabled=false; btn.textContent='Descargar';
+    if(e && e.code==='declined') return;
+    say('No se pudo descargar. Mantén pulsada la imagen para guardarla.');
+  }
+}
+
+function copyText(text, btn){
+  const done=()=>{btn.textContent='Copiado ✓';setTimeout(()=>btn.textContent='Copiar',1500);};
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallback());
+  } else fallback();
+  function fallback(){
+    const pre = btn.closest('.copy').querySelector('pre');
+    const range=document.createRange(); range.selectNodeContents(pre);
+    const sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    say('Texto seleccionado: cópialo con el menú');
+  }
+}
+
+function el(tag, cls, text){const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
+
+const today = new Date(); const tkey = today.toISOString().slice(0,10);
+function render(filter){
+  list.replaceChildren();
+  for(const day of DAYS){
+    const items = day.items.filter(i=>filter==='all'||i.k===filter);
+    if(!items.length) continue;
+    const [y,mo,da] = day.d.split('-').map(Number);
+    const dt = new Date(y,mo-1,da);
+    const card = el('section','day'+(day.d===tkey?' today':''));
+    const head = el('div','dhead');
+    head.append(el('div','date', da+' '+MES[mo-1]), el('div','dow', DOW[dt.getDay()]+(day.d===tkey?' · hoy':'')));
+    card.append(head);
+    for(const it of items){
+      const box = el('div','item');
+      const ti = el('div','ititle');
+      ti.append(el('span','tag'+(it.k==='email'?' email':''), it.k==='post'?'Post':it.k==='story'?'Story':'Email'), el('h3',null,it.t), el('span','when',it.at||''));
+      box.append(ti);
+      if(it.files){
+        const strip = el('div','strip');
+        for(const f of it.files){
+          const th = el('div','thumb '+(f.includes('story')||f.endsWith('.mp4')?'story':'post'));
+          let media;
+          if(f.endsWith('.mp4')){ media=document.createElement('video'); media.src='media/'+f; media.controls=true; media.playsInline=true; media.preload='metadata'; }
+          else { media=document.createElement('img'); media.src='media/'+f; media.alt=f; media.loading='lazy'; }
+          const b = el('button','dl','Descargar'); b.type='button'; b.addEventListener('click',()=>saveFile(f,b));
+          th.append(media,b); strip.append(th);
+        }
+        box.append(strip);
+        if(it.files.length>1){
+          const all = el('button','dl allbtn','Descargar las '+it.files.length); all.type='button';
+          all.addEventListener('click',async()=>{for(const f of it.files){await saveFile(f,all);} all.textContent='Descargar las '+it.files.length;});
+          box.append(all);
+        }
+      }
+      for(const c of (it.copy||[])){
+        const cp = el('div','copy');
+        const lbl = el('div','lbl'); lbl.append(el('span',null,c.l));
+        const b = el('button','cp','Copiar'); b.type='button'; b.addEventListener('click',()=>copyText(c.x,b));
+        lbl.append(b); cp.append(lbl, el('pre',null,c.x)); box.append(cp);
+      }
+      if(it.note) box.append(el('p','note',it.note));
+      card.append(box);
+    }
+    list.append(card);
+  }
+}
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+  render(b.dataset.f);
+}));
+render('all');
+</script>
