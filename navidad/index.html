@@ -163,8 +163,38 @@ const DAYS = [
  {d:'2026-11-28', items:[
   {k:'story', t:'Story · Azken aleak (fútbol 25 €)', at:'20:00', files:['1128_story_azken_aleak.jpg'], note:'Pon el sticker de enlace a akerra.eus encima de la flecha.'}
  ]},
+ {d:'2026-11-29', items:[
+  {k:'post', t:'Reel de prueba · Opari gida', at:'14:00', files:['reels/gabonak_opari_gida.mp4'], note:'Súbelo como «reel de prueba» (Instagram → Reel → Opciones avanzadas → Reel de prueba). Solo lo ve gente que no te sigue.',
+   copy:[{l:'Texto IG / TikTok', x:`Ez dakizu zer oparitu Olentzerorako? 🎁
+Aitari, amari, lagunari, aitona-amonei, futbolzaleari...
+Eskatu abenduaren 15a baino lehen · akerra.eus
+#olentzero #opariak #akerra #euskalherria`}]},
+  {k:'post', t:'Reel en tu perfil · Azken aleak (fútbol 25 €)', at:'20:00', files:['1203_reel_azken_aleak.mp4'], note:'Este va en el perfil normal, no de prueba. Activa «compartir también en Facebook».',
+   copy:[{l:'Texto IG / TikTok', x:`AZKEN ALEAK ⚽
+Gure Selekzioa kamiseta 25 €-tan (lehen 35 €).
+Sudaderarekin batera, 45 €.
+Ez dugu gehiago egingo.
+
+akerra.eus
+
+#akerra #euskalherria #gureselekzioa #euskalselekzioa`}]},
+  {k:'story', t:'Story · Azken aleak (fútbol 25 €)', at:'20:05', files:['1128_story_azken_aleak.jpg'], note:'Justo después del reel. Pon el sticker de enlace a akerra.eus encima de la flecha.'}
+ ]},
  {d:'2026-11-30', items:[
-  {k:'story', t:'Story teaser · Bihar', at:'20:00', files:['1130_story_bihar.jpg']}
+  {k:'post', t:'Carrusel · Opari gida (8 fotos)', at:'20:00', files:['posts/gabon_gida_1.jpg','posts/gabon_gida_2.jpg','posts/gabon_gida_3.jpg','posts/gabon_gida_4.jpg','posts/gabon_gida_5.jpg','posts/gabon_gida_6.jpg','posts/gabon_gida_7.jpg','posts/gabon_gida_8.jpg'],
+   copy:[{l:'Texto IG', x:`OPARI GIDA 🎁 Olentzerorako
+Aitari → Gaztelugatxe
+Amari → Betirako Argia
+Lagunari → Flysch
+Arrebari → Omako Basoa
+Aitona-amonei → Etxea zaintzen
+Futbolzaleari → Gure Selekzioa
+
+Kamisetak 15 € · 3 kamiseta 39 € · 2 sudadera 45 €
+📦 Eskatu abenduaren 15a baino lehen · akerra.eus
+Norentzat hartuko zenuke? 👇
+#olentzero #opariak #akerra #euskalherria`}]},
+  {k:'story', t:'Story teaser · Bihar', at:'21:00', files:['1130_story_bihar.jpg']}
  ]},
  {d:'2026-12-01', items:[
   {k:'post', t:'Carrusel · Olentzerorako opariak (6 fotos)', at:'20:00', files:['1201_carrusel_1.jpg','1201_carrusel_2.jpg','1201_carrusel_3.jpg','1201_carrusel_4.jpg','1201_carrusel_5.jpg','1201_carrusel_6.jpg'],
@@ -205,15 +235,11 @@ Ondo pasa!
 AKERRA`}], note:'Imagen de cabecera: usa 1201_carrusel_1.jpg o el banner de la web.'}
  ]},
  {d:'2026-12-03', items:[
-  {k:'post', t:'Reel · Azken aleak (camiseta de fútbol)', at:'20:00', files:['1203_reel_azken_aleak.mp4'],
-   copy:[{l:'Texto IG / TikTok', x:`AZKEN ALEAK ⚽
-Gure Selekzioa kamiseta 25 €-tan (lehen 35 €).
-Sudaderarekin batera, 45 €.
-Ez dugu gehiago egingo.
-
-akerra.eus
-
-#akerra #euskalherria #gureselekzioa #euskalselekzioa`}]}
+  {k:'post', t:'Reel · Futbolzale bati oparitzeko? (fútbol 25 €)', at:'20:00', files:['reels/gure_selekzioa_oparia.mp4'],
+   copy:[{l:'Texto IG / TikTok', x:`Futbolzale bati oparitzeko? ⚽
+Gure Selekzioa kamiseta 25 € (azken aleak)
+Sudaderarekin 45 € · akerra.eus
+#akerra #gureselekzioa #euskalherria #olentzero`}]}
  ]},
  {d:'2026-12-05', items:[
   {k:'post', t:'Post · Flysch', at:'13:00', files:['1205_post_flysch.jpg'],
@@ -394,7 +420,7 @@ function copyText(text, btn){
 
 function el(tag, cls, text){const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
 
-const today = new Date(); const tkey = today.toISOString().slice(0,10);
+const today = new Date(); const tkey = today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
 function renderReels(){
   const card = el('section','day');
   const head = el('div','dhead');
@@ -430,9 +456,9 @@ function renderReels(){
 
 function render(filter){
   list.replaceChildren();
-  if(filter==='all'||filter==='reel') renderReels();
-  if(filter==='reel') return;
+  if(filter==='reel'){ renderReels(); return; }
   for(const day of DAYS){
+    if(day.d<tkey) continue;
     const items = day.items.filter(i=>filter==='all'||i.k===filter);
     if(!items.length) continue;
     const [y,mo,da] = day.d.split('-').map(Number);
@@ -451,15 +477,15 @@ function render(filter){
         for(const f of it.files){
           const th = el('div','thumb '+(f.includes('story')||f.endsWith('.mp4')?'story':'post'));
           let media;
-          if(f.endsWith('.mp4')){ media=document.createElement('video'); media.src='media/'+f; media.controls=true; media.playsInline=true; media.preload='metadata'; }
-          else { media=document.createElement('img'); media.src='media/'+f; media.alt=f; media.loading='lazy'; }
-          const b = el('button','dl','Descargar'); b.type='button'; b.addEventListener('click',()=>saveFile(f,b));
+          if(f.endsWith('.mp4')){ media=document.createElement('video'); media.src=(f.includes('/')?f:'media/'+f); media.controls=true; media.playsInline=true; media.preload='metadata'; }
+          else { media=document.createElement('img'); media.src=(f.includes('/')?f:'media/'+f); media.alt=f; media.loading='lazy'; }
+          const b = el('button','dl','Descargar'); b.type='button'; b.addEventListener('click',()=>f.includes('/')?saveFile(f.split('/').pop(),b,f.slice(0,f.lastIndexOf('/')+1)):saveFile(f,b));
           th.append(media,b); strip.append(th);
         }
         box.append(strip);
         if(it.files.length>1){
           const all = el('button','dl allbtn','Descargar las '+it.files.length); all.type='button';
-          all.addEventListener('click',async()=>{for(const f of it.files){await saveFile(f,all);} all.textContent='Descargar las '+it.files.length;});
+          all.addEventListener('click',async()=>{for(const f of it.files){await (f.includes('/')?saveFile(f.split('/').pop(),all,f.slice(0,f.lastIndexOf('/')+1)):saveFile(f,all));} all.textContent='Descargar las '+it.files.length;});
           box.append(all);
         }
       }
@@ -474,6 +500,7 @@ function render(filter){
     }
     list.append(card);
   }
+  if(filter==='all') renderReels();
 }
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
