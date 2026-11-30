@@ -49,13 +49,14 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .note{color:var(--muted);font-size:14px;margin:0}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--ink);font-weight:600;border-radius:999px;padding:8px 16px;font-size:14px}
 .allbtn{justify-self:start}
-.wk{width:100%;border-collapse:collapse;font-size:14px}
+.wk{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.wk td{overflow-wrap:anywhere;min-width:0}.wk td.st-c{width:6.8em}.wk td .strip{max-width:100%}
 .wk td{border-top:1px solid var(--line);padding:8px 6px;vertical-align:top}
-.wk td.h{font-family:var(--label);color:var(--red);white-space:nowrap;width:3.5em}
+.wk td.h{font-family:var(--label);color:var(--red);white-space:nowrap;width:3.4em}
 .wk td.n{color:var(--muted);font-size:13px}
 .st{font-family:var(--label);font-size:12px;letter-spacing:.5px;border-radius:6px;padding:2px 7px;white-space:nowrap}
 .st.ok{background:#1f3a2a;color:#8fe0a8}.st.pend{background:#3a321c;color:#f0cf7a}.st.tu{background:#3a1f22;color:#f4a1a4}
-.wk img,.wk video{width:54px;border-radius:6px;display:block;margin-top:4px;aspect-ratio:9/16;object-fit:cover;background:var(--ink)}
+.wkd{margin-top:6px}.wkd summary{cursor:pointer;color:var(--red);font-family:var(--label);font-size:14px}.wkd .strip{margin-top:8px}.wkd .copy{margin-top:8px}
 
 @media (prefers-reduced-motion:no-preference){.day{transition:border-color .2s}}
 </style>
@@ -211,6 +212,7 @@ Gure txokoak, orain sudaderan. 2 sudadera 45 € · akerra.eus
 🚚 Bidalketa doan 45 €-tik aurrera (2 sudadera = 45 €)
 #akerra #euskalherria #asmatu`},
 ];
+const WEEK_DUMMY=0;
 const WEEK = [{"d": "2026-12-01", "t": "Martes 1/12", "items": [{"at": "13:30", "x": "Threads · «Olentzerorako packak gaurtik»", "net": "Threads", "st": "ok", "f": null}, {"at": "14:00", "x": "Reel de prueba · Gabonak Azken eguna", "net": "IG (prueba) · TikTok · YT · FB", "st": "pend", "f": "reels/gabonak_azken_eguna.mp4"}, {"at": "18:00", "x": "Pin · Betirako Argia horia", "net": "Pinterest", "st": "ok", "f": null}, {"at": "20:00", "x": "Carrusel · Olentzerorako opariak (packs, 6 fotos)", "net": "IG · FB · TikTok", "st": "pend", "f": "1201_carrusel_1.jpg"}, {"at": "20:00", "x": "Email 1 · Olentzerorako opariak", "net": "Shopify Email", "st": "tu", "f": null}, {"at": "20:05", "x": "Story · Opari gida + sticker de enlace", "net": "Instagram", "st": "tu", "f": "1201_story_opari_gida.jpg"}, {"at": "21:30", "x": "Pin · Etxea zaintzen", "net": "Pinterest", "st": "ok", "f": null}]}, {"d": "2026-12-02", "t": "Miércoles 2/12", "items": [{"at": "13:30", "x": "Threads · «Eguzkilorea atean…»", "net": "Threads", "st": "ok", "f": null}, {"at": "14:00", "x": "Reel de prueba · Istorioak Eguzkilorea", "net": "IG (prueba) · TikTok · YT · FB", "st": "pend", "f": "reels/istorioak_eguzkilorea_etxea_zaintzen.mp4"}, {"at": "18:00", "x": "Pin · Flysch sudadera", "net": "Pinterest", "st": "ok", "f": null}, {"at": "20:00", "x": "Reel · Gabonak Packak", "net": "IG · FB · TikTok · YT", "st": "pend", "f": "reels/gabonak_packak.mp4"}, {"at": "20:05", "x": "Story · comparte el reel de packs + enlace", "net": "Instagram", "st": "tu", "f": null}, {"at": "21:30", "x": "Pin · Betirako Argia urdina", "net": "Pinterest", "st": "ok", "f": null}]}, {"d": "2026-12-03", "t": "Jueves 3/12", "items": [{"at": "13:30", "x": "Threads · «Zein da zure betirako argia?»", "net": "Threads", "st": "ok", "f": null}, {"at": "14:00", "x": "Reel de prueba · POV Olentzero", "net": "IG (prueba) · TikTok · YT · FB", "st": "pend", "f": "reels/pov_olentzero.mp4"}, {"at": "18:00", "x": "Pin · Gure Selekzioa", "net": "Pinterest", "st": "ok", "f": null}, {"at": "20:00", "x": "Reel · Futbolzale bati oparitzeko?", "net": "IG · FB · TikTok · YT", "st": "pend", "f": "reels/gure_selekzioa_oparia.mp4"}, {"at": "20:05", "x": "Story · camiseta de fútbol + enlace", "net": "Instagram", "st": "tu", "f": null}, {"at": "21:30", "x": "Pin · Omako Basoa sudadera", "net": "Pinterest", "st": "ok", "f": null}]}, {"d": "2026-12-04", "t": "Viernes 4/12", "items": [{"at": "13:30", "x": "Threads · «11 egun 📦»", "net": "Threads", "st": "ok", "f": null}, {"at": "14:00", "x": "Reel de prueba · Betirako argia (aitona-amonak)", "net": "IG (prueba) · TikTok · YT · FB", "st": "pend", "f": "reels/betirako_argia_aitona_amonak.mp4"}, {"at": "20:00", "x": "Post · Etxea zaintzen", "net": "IG · FB · TikTok", "st": "pend", "f": "posts/gabon_etxea_zaintzen.jpg"}, {"at": "20:05", "x": "Story · Etxea zaintzen + enlace", "net": "Instagram", "st": "tu", "f": null}]}, {"d": "2026-12-05", "t": "Sábado 5/12", "items": [{"at": "13:30", "x": "Threads · «Zein falta da?»", "net": "Threads", "st": "ok", "f": null}, {"at": "14:00", "x": "Reel de prueba · Asmatu Gaztelugatxe", "net": "IG (prueba) · TikTok · YT · FB", "st": "pend", "f": "reels/asmatu_gaztelugatxe.mp4"}, {"at": "20:00", "x": "Post · Kamisetak 15 €", "net": "IG · FB · TikTok", "st": "pend", "f": "posts/gabon_kamisetak.jpg"}, {"at": "20:05", "x": "Story · kamisetak + enlace", "net": "Instagram", "st": "tu", "f": null}]}, {"d": "2026-12-06", "t": "Domingo 6/12", "items": [{"at": "13:30", "x": "Threads · «Beltza ala zuria?»", "net": "Threads", "st": "ok", "f": null}, {"at": "14:00", "x": "Reel de prueba · Haiek vs Gu", "net": "IG (prueba) · TikTok · YT · FB", "st": "pend", "f": "reels/pov_haiek_vs_gu.mp4"}, {"at": "20:00", "x": "Reel · Istorioak Gaztelugatxe", "net": "IG · FB · TikTok · YT", "st": "pend", "f": "reels/istorioak_gaztelugatxe.mp4"}, {"at": "20:05", "x": "Story · reel + enlace", "net": "Instagram", "st": "tu", "f": null}, {"at": "19:41", "x": "Revisión semanal conmigo", "net": "Chat", "st": "tu", "f": null}]}];
 const BANK = [{"t": "MENDIA · Reel teaser «Euria dator»", "files": ["banco/mendia/mendia_teaser_euria_dator.mp4"], "x": "Euria dator. 🌧️\nMENDIA · laster\n💬 Idatzi MENDIA eta lehenengoei abisatuko dizuegu\n#akerra #mendia #euskalherria #euria"}, {"t": "MENDIA · Clips de lluvia (sin texto)", "files": ["banco/mendia/clip_gailurra.mp4", "banco/mendia/clip_kostaldea.mp4", "banco/mendia/clip_tantak.mp4"], "x": null}, {"t": "MENDIA · Imágenes", "files": ["banco/mendia/mendia_anboto_post.jpg", "banco/mendia/mendia_bilbo_begiratokia.jpg", "banco/mendia/mendia_bilbo_gaua.jpg", "banco/mendia/mendia_botak_lokatza.jpg", "banco/mendia/mendia_eskegita_baserria.jpg", "banco/mendia/mendia_gailurra_atzetik.jpg", "banco/mendia/mendia_kalea_euria.jpg", "banco/mendia/mendia_kostaldea_ekaitza.jpg", "banco/mendia/mendia_leihoa_baserria.jpg", "banco/mendia/mendia_mendia_euria.jpg", "banco/mendia/mendia_tanta_makro.jpg", "banco/mendia/mendia_urkiola_lainoa.jpg"], "x": null}, {"t": "BIKAS · Reel «¿Sudaderas para tu clase?»", "files": ["banco/bikas/bikas_reel_clases.mp4"], "x": "¿Sudaderas para tu clase, tu equipo o el viaje de fin de curso? 🎓\nTu diseño, vuestros nombres. Desde 5 unidades.\nEscríbenos por DM y te enseñamos cómo quedaría.\n#sudaderaspersonalizadas #graduacion #viajedefindecurso #promocion2027"}, {"t": "BIKAS · Imágenes", "files": ["banco/bikas/bikas_bordado_detalle.jpg", "banco/bikas/bikas_caja_promocion.jpg", "banco/bikas/bikas_camisetas_sudaderas.jpg", "banco/bikas/bikas_clase_4B.jpg", "banco/bikas/bikas_colores_percha.jpg", "banco/bikas/bikas_diseno_mesa.jpg", "banco/bikas/bikas_equipo_basket.jpg", "banco/bikas/bikas_equipo_futbol.jpg", "banco/bikas/bikas_graduacion_birretes.jpg", "banco/bikas/bikas_graduacion_espalda.jpg", "banco/bikas/bikas_kuadrilla_festival.jpg", "banco/bikas/bikas_pasillo_4C.jpg", "banco/bikas/bikas_viaje_bus.jpg"], "x": null}, {"t": "Pertx · Imágenes", "files": ["banco/pertx/pertx_mahaia_gaua.jpg", "banco/pertx/pertx_paketea_gaua.jpg", "banco/pertx/pertx_plana_koadernoa.jpg"], "x": null}];
 const DAYS = [
@@ -268,10 +270,12 @@ Aurten, Euskal Herria oparitu.
 ⚽ Futbol kamiseta + sudadera → 45 € (azken aleak)
 
 📦 Olentzerorako iristeko: eskatu abenduaren 15a baino lehen.
-akerra.eus (esteka biografian)
+akerra.eus
 
 Norentzat izango da? Aipatu 👇
 
+💬 Idatzi OPARIA eta esteka bidaliko dizut
+🚚 Bidalketa doan 45 €-tik aurrera (2 sudadera = 45 €)
 ${HASH} #olentzero`}]},
   {k:'story', t:'Story · Opari gida', at:'20:05', files:['1201_story_opari_gida.jpg'], note:'Sticker de enlace a akerra.eus.'},
   {k:'email', t:'Email 1 · Olentzerorako opariak', at:'20:00', copy:[
@@ -314,6 +318,8 @@ Zumaiako harkaitzak, orain sudaderan.
 
 akerra.eus
 
+💬 Idatzi OPARIA eta esteka bidaliko dizut
+🚚 Bidalketa doan 45 €-tik aurrera (2 sudadera = 45 €)
 ${HASH} #zumaia #flysch`}]}
  ]},
  {d:'2026-12-07', items:[
@@ -330,6 +336,8 @@ Donostiarrarentzat → Haizearen Orrazia
 
 Norentzat hartuko zenuke? 👇
 
+💬 Idatzi OPARIA eta esteka bidaliko dizut
+🚚 Bidalketa doan 45 €-tik aurrera (2 sudadera = 45 €)
 ${HASH} #olentzero`}]}
  ]},
  {d:'2026-12-10', items:[
@@ -340,6 +348,8 @@ Olentzerorako: eskatu abenduaren 15a baino lehen.
 
 akerra.eus
 
+💬 Idatzi OPARIA eta esteka bidaliko dizut
+🚚 Bidalketa doan 45 €-tik aurrera (2 sudadera = 45 €)
 ${HASH}`}]}
  ]},
  {d:'2026-12-12', items:[
@@ -371,6 +381,8 @@ Olentzerorako iristeko, gaur gauerdira arte.
 2 sudadera 45 € · Sudadera + kamiseta 35 €
 akerra.eus
 
+💬 Idatzi OPARIA eta esteka bidaliko dizut
+🚚 Bidalketa doan 45 €-tik aurrera (2 sudadera = 45 €)
 ${HASH} #olentzero`}]},
   {k:'story', t:'Story · Gaur', at:'durante el día', files:['1215_story_gaur.jpg'], note:'Súbela por la mañana y vuelve a subirla a las 20:00.'},
   {k:'email', t:'Email 3 · Azken eguna', at:'20:00', copy:[
@@ -395,6 +407,8 @@ Eta Bizkaian, eskuz emango dizugu abenduaren 23ra arte (idatzi MD bidez).
 
 akerra.eus
 
+💬 Idatzi OPARIA eta esteka bidaliko dizut
+🚚 Bidalketa doan 45 €-tik aurrera (2 sudadera = 45 €)
 ${HASH}`}]},
   {k:'story', t:'Story · Opari txartela', at:'20:05', files:['1216_story_opari_txartela.jpg'], note:'Sticker de enlace.'}
  ]},
@@ -425,6 +439,8 @@ Packak urtarrilaren 10era arte:
 
 akerra.eus
 
+💬 Idatzi OPARIA eta esteka bidaliko dizut
+🚚 Bidalketa doan 45 €-tik aurrera (2 sudadera = 45 €)
 ${HASH} #erregemagoak`}]},
   {k:'story', t:'Story · Errege Magoentzat', at:'20:05', files:['1226_story_errege.jpg'], note:'Sticker de enlace.'}
  ]},
@@ -544,6 +560,13 @@ function renderBank(){
   list.append(card);
 }
 
+function weekLookup(it){
+  if(!it.f) return null;
+  const base = it.f.split('/').pop();
+  for(const r of REELS){ if(r.files.some(x=>x.split('/').pop()===base)) return {files:r.files.map(x=>x.includes('/')?x:'reels/'+x), x:r.x}; }
+  for(const d of DAYS){ for(const i of d.items){ if((i.files||[]).some(x=>x.split('/').pop()===base)) return {files:i.files.map(x=>x.includes('/')?x:'media/'+x), x:(i.copy&&i.copy[0])?i.copy[0].x:null, note:i.note}; } }
+  return {files:[it.f.includes('/')?it.f:'media/'+it.f], x:null};
+}
 function renderWeek(){
   const card = el('section','day today');
   const head = el('div','dhead'); head.append(el('div','date','Semana'), el('div','dow','1–6 de diciembre · propuesta'));
@@ -557,11 +580,25 @@ function renderWeek(){
       const tr = document.createElement('tr');
       const h = el('td','h',it.at); const c = el('td');
       c.append(el('div',null,it.x), el('div','n',it.net));
-      if(it.f){ let m; const src = it.f.includes('/')?it.f:'media/'+it.f;
-        if(it.f.endsWith('.mp4')){m=document.createElement('video'); m.src=src; m.preload='metadata'; m.muted=true; m.playsInline=true;} else {m=document.createElement('img'); m.src=src; m.loading='lazy'; m.alt='';}
-        c.append(m); }
+      const L = weekLookup(it);
+      if(L){
+        const det = document.createElement('details'); det.className='wkd';
+        const sum = document.createElement('summary'); sum.textContent = 'Ver contenido'+(L.files.length>1?' ('+L.files.length+')':''); det.append(sum);
+        const strip = el('div','strip');
+        for(const f of L.files){
+          const isImg=!f.endsWith('.mp4'); const th=el('div','thumb '+(isImg?'post':'story'));
+          let v; if(isImg){v=document.createElement('img'); v.src=f; v.alt=''; v.loading='lazy';} else {v=document.createElement('video'); v.src=f; v.controls=true; v.playsInline=true; v.preload='metadata';}
+          const b=el('button','dl','Descargar'); b.type='button'; b.addEventListener('click',()=>saveFile(f.split('/').pop(),b,f.slice(0,f.lastIndexOf('/')+1)));
+          th.append(v,b); strip.append(th);
+        }
+        det.append(strip);
+        if(L.x){ const cp=el('div','copy'); const lbl=el('div','lbl'); lbl.append(el('span',null,'Texto'));
+          const b=el('button','cp','Copiar'); b.type='button'; b.addEventListener('click',()=>copyText(L.x,b)); lbl.append(b); cp.append(lbl, el('pre',null,L.x)); det.append(cp); }
+        if(L.note) det.append(el('p','note',L.note));
+        c.append(det);
+      } else if(it.st!=='ok' && it.x.startsWith('Story')) { c.append(el('div','n','Comparte el reel/post del día en stories y pon el sticker de enlace a akerra.eus')); }
       const stx = {ok:'✅ programado',pend:'⏳ tu OK',tu:'🔔 tú'}[it.st];
-      const st = el('td'); st.append(el('span','st '+it.st,stx));
+      const st = el('td','st-c'); st.append(el('span','st '+it.st,stx));
       tr.append(h,c,st); tb.append(tr);
     }
     box.append(tb); card.append(box);
