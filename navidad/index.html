@@ -75,6 +75,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
     <button type="button" data-f="story">Stories</button>
     <button type="button" data-f="email">Emails</button>
     <button type="button" data-f="reel">Reels y posts</button>
+    <button type="button" data-f="banco">Banco MENDIA · BIKAS · Pertx</button>
   </div>
   <main id="list" class="wrap" style="padding:0;max-width:none"></main>
 </div>
@@ -201,6 +202,7 @@ Gure txokoak, orain sudaderan. 2 sudadera 45 € · akerra.eus
 🚚 Bidalketa doan 45 €-tik aurrera (2 sudadera = 45 €)
 #akerra #euskalherria #asmatu`},
 ];
+const BANK = [{"t": "MENDIA · Reel teaser «Euria dator»", "files": ["banco/mendia/mendia_teaser_euria_dator.mp4"], "x": "Euria dator. 🌧️\nMENDIA · laster\n💬 Idatzi MENDIA eta lehenengoei abisatuko dizuegu\n#akerra #mendia #euskalherria #euria"}, {"t": "MENDIA · Clips de lluvia (sin texto)", "files": ["banco/mendia/clip_gailurra.mp4", "banco/mendia/clip_kostaldea.mp4", "banco/mendia/clip_tantak.mp4"], "x": null}, {"t": "MENDIA · Imágenes", "files": ["banco/mendia/mendia_anboto_post.jpg", "banco/mendia/mendia_bilbo_begiratokia.jpg", "banco/mendia/mendia_bilbo_gaua.jpg", "banco/mendia/mendia_botak_lokatza.jpg", "banco/mendia/mendia_eskegita_baserria.jpg", "banco/mendia/mendia_gailurra_atzetik.jpg", "banco/mendia/mendia_kalea_euria.jpg", "banco/mendia/mendia_kostaldea_ekaitza.jpg", "banco/mendia/mendia_leihoa_baserria.jpg", "banco/mendia/mendia_mendia_euria.jpg", "banco/mendia/mendia_tanta_makro.jpg", "banco/mendia/mendia_urkiola_lainoa.jpg"], "x": null}, {"t": "BIKAS · Reel «¿Sudaderas para tu clase?»", "files": ["banco/bikas/bikas_reel_clases.mp4"], "x": "¿Sudaderas para tu clase, tu equipo o el viaje de fin de curso? 🎓\nTu diseño, vuestros nombres. Desde 5 unidades.\nEscríbenos por DM y te enseñamos cómo quedaría.\n#sudaderaspersonalizadas #graduacion #viajedefindecurso #promocion2027"}, {"t": "BIKAS · Imágenes", "files": ["banco/bikas/bikas_bordado_detalle.jpg", "banco/bikas/bikas_caja_promocion.jpg", "banco/bikas/bikas_camisetas_sudaderas.jpg", "banco/bikas/bikas_clase_4B.jpg", "banco/bikas/bikas_colores_percha.jpg", "banco/bikas/bikas_diseno_mesa.jpg", "banco/bikas/bikas_equipo_basket.jpg", "banco/bikas/bikas_equipo_futbol.jpg", "banco/bikas/bikas_graduacion_birretes.jpg", "banco/bikas/bikas_graduacion_espalda.jpg", "banco/bikas/bikas_kuadrilla_festival.jpg", "banco/bikas/bikas_pasillo_4C.jpg", "banco/bikas/bikas_viaje_bus.jpg"], "x": null}, {"t": "Pertx · Imágenes", "files": ["banco/pertx/pertx_mahaia_gaua.jpg", "banco/pertx/pertx_paketea_gaua.jpg", "banco/pertx/pertx_plana_koadernoa.jpg"], "x": null}];
 const DAYS = [
  {d:'2026-11-28', items:[
   {k:'story', t:'Story · Azken aleak (fútbol 25 €)', at:'20:00', files:['1128_story_azken_aleak.jpg'], note:'Pon el sticker de enlace a akerra.eus encima de la flecha.'}
@@ -505,7 +507,34 @@ function renderReels(){
   list.append(card);
 }
 
+
+function renderBank(){
+  const card = el('section','day');
+  const head = el('div','dhead');
+  head.append(el('div','date','Banco'), el('div','dow','MENDIA · BIKAS · Pertx'));
+  card.append(head);
+  card.append(el('p','note','Imágenes y vídeos hechos con IA para usar cuando toque. MENDIA: teaser a partir del 26/12. BIKAS: en enero, hasta tener fotos reales de tu clase.'));
+  for(const it of BANK){
+    const box = el('div','item');
+    const ti = el('div','ititle'); ti.append(el('h3',null,it.t+' ('+it.files.length+')')); box.append(ti);
+    const strip = el('div','strip');
+    for(const f of it.files){
+      const isImg=f.endsWith('.jpg'); const th = el('div','thumb story');
+      let v; if(isImg){v=document.createElement('img'); v.src=f; v.alt=f; v.loading='lazy';} else {v=document.createElement('video'); v.src=f; v.controls=true; v.playsInline=true; v.preload='metadata';}
+      const b = el('button','dl','Descargar'); b.type='button'; b.addEventListener('click',()=>saveFile(f.split('/').pop(),b,f.slice(0,f.lastIndexOf('/')+1)));
+      th.append(v,b); strip.append(th);
+    }
+    box.append(strip);
+    if(it.files.length>1){ const all=el('button','dl allbtn','Descargar las '+it.files.length); all.type='button';
+      all.addEventListener('click',async()=>{for(const f of it.files){await saveFile(f.split('/').pop(),all,f.slice(0,f.lastIndexOf('/')+1));} all.textContent='Descargar las '+it.files.length;}); box.append(all); }
+    if(it.x){ const cp=el('div','copy'); const lbl=el('div','lbl'); lbl.append(el('span',null,'Texto IG / TikTok'));
+      const b=el('button','cp','Copiar'); b.type='button'; b.addEventListener('click',()=>copyText(it.x,b)); lbl.append(b); cp.append(lbl, el('pre',null,it.x)); box.append(cp); }
+    card.append(box);
+  }
+  list.append(card);
+}
 function render(filter){
+  if(filter==='banco'){ renderBank(); return; }
   list.replaceChildren();
   if(filter==='reel'){ renderReels(); return; }
   for(const day of DAYS){
@@ -551,7 +580,7 @@ function render(filter){
     }
     list.append(card);
   }
-  if(filter==='all') renderReels();
+  if(filter==='all'){ renderReels(); renderBank(); }
 }
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
